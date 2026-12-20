@@ -1,5 +1,7 @@
 """Tokenizer that tokenize words into numerical ids that model can learn on"""
 
+
+
 class Tokenizer:
     
     def __init__(self):
@@ -14,16 +16,14 @@ class Tokenizer:
             token : word for word, token in self.word_to_token.items()
         }
     
-    def build_vocab(self, sentence):
-        
-        words = sentence.lower().split()
-        for word in words:
+    def build_vocab(self, word_counts, vocab_size=5000):
+        for word, frequency in word_counts.most_common(vocab_size):
+
             if word not in self.word_to_token:
                 token = len(self.word_to_token)
-                
+
                 self.word_to_token[word] = token
                 self.token_to_word[token] = word
-                
         
     
     def encode(self, sentence):
@@ -32,7 +32,7 @@ class Tokenizer:
                   ]
         for word in words:
             tokens.append(
-                self.word_to_token.get(word, self.word_to_token.get["<UNK>"])
+                self.word_to_token.get(word, self.word_to_token["<UNK>"])
             )
         
         tokens.append(self.word_to_token["<EOS>"])
