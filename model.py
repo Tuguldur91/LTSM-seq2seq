@@ -31,12 +31,4 @@ class LSTMLanguageModel(nn.Module):
 
         return x
     
-    
 
-model = LSTMLanguageModel()
-
-X = torch.randint(0, 5004, (32, 64))
-
-logits = model(X)
-
-print(logits.shape)

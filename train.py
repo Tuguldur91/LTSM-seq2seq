@@ -10,11 +10,17 @@ from model import LSTMLanguageModel
 def train():
     pass
 
-
-
 def main():
     
-    pass
+    epoch = 15
+    learning_rate = 0.001
+    batch_size = 32
+    seq_length = 64
+    
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
+    
 
 if __name__ == "__main__":
     main()
