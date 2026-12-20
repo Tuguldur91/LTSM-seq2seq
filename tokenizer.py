@@ -1,6 +1,6 @@
 """Tokenizer that tokenize words into numerical ids that model can learn on"""
 
-
+import json
 
 class Tokenizer:
     
@@ -15,6 +15,18 @@ class Tokenizer:
         self.token_to_word = {
             token : word for word, token in self.word_to_token.items()
         }
+        
+        self.load_vocab()
+        
+    def load_vocab(self, path="data/vocab.json"):
+        with open(path, "r") as f:
+            self.word_to_token = json.load(f)
+
+        self.token_to_word = {
+            idx: word
+            for word, idx in self.word_to_token.items()
+        }
+        
     
     def build_vocab(self, word_counts, vocab_size=5000):
         for word, frequency in word_counts.most_common(vocab_size):
